@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joylar ilovasi app map</title>
+<meta name="claude:search" content="Dizayner uchun ilova xaritasi: dacha va mehmonxonalar ilovasining barcha oynalari, wireframe eskizlari, ro‘yxatdan o‘tish oqimi, AI tekshiruv qoidalari va yo‘l xaritasi. O‘quvchi rollar bo‘yicha oynalarni ko‘radi va ular orasida o‘tadi. To‘q feruza fonda metro xaritasiga o‘xshash sxema. App map, sitemap, user flow, design brief.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1f21);--ink:light-dark(#10282a,#e6f1f0);--soft:light-dark(#4d6365,#a3b9b9);--line:light-dark(#cfdddc,#28464a);--tint:light-dark(#e2f2ef,#12302f);--deep:light-dark(#06464c,#052f33);--acc:light-dark(#c73f1d,#ff9474);--wire:light-dark(#d3e3e1,#2a4b4e);--screen:light-dark(#fff,#0f282a);--link:light-dark(#05666e,#7fdcd2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,50px)}h2{font-size:clamp(23px,2.8vw,34px)}h3{font-size:18px;line-height:1.25}
+p{margin:0;max-width:68ch}h2+p{margin-top:12px;color:var(--soft)}
+a{color:var(--link)}a:focus-visible,button:focus-visible{outline:3px solid #ffb454;outline-offset:2px}
+.scroll{overflow-x:auto}
+.hero{background:var(--deep);color:#fff}
+.hero p{margin-top:14px;color:#d3e9e6;font-size:17px}
+.entry{display:flex;flex-wrap:wrap;gap:10px 0;margin:32px 0 0;padding:0;list-style:none}
+.entry li{flex:1 1 120px;position:relative;padding-top:24px}
+.entry li::before,.lines li::before{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:var(--deep);border:4px solid var(--c);z-index:1}
+.entry li::before{left:0;top:0}.entry li::after{content:"";position:absolute;left:0;right:0;top:6px;height:4px;background:var(--c)}
+.hero a{color:#fff;text-decoration:none}.hero a:hover{text-decoration:underline}
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;margin-top:30px}
+.lines h3{color:var(--c);font-size:16px;margin-bottom:12px}
+.lines ul{margin:0;padding:0;list-style:none}
+.lines li{position:relative;padding:0 0 11px 28px;line-height:1.3;font-size:15px}
+.lines li::before{left:0;top:1px}.lines li:not(:last-child)::after{content:"";position:absolute;left:6px;top:8px;bottom:-8px;width:4px;background:var(--c)}
+nav{background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:6px max(16px,calc((100vw - 1240px)/2),4vw);white-space:nowrap}
+nav a{flex:none;padding:10px 12px;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.tint{background:var(--tint)}
+figure{margin:28px 0 0}figure svg{display:block;width:100%;min-width:860px}figcaption{margin-top:12px;color:var(--soft);max-width:75ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px 24px;margin-top:28px}
+.steps p{margin-top:8px}.steps>div{border-top:3px solid var(--link);padding-top:14px}
+.role{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin:52px 0 20px;padding-bottom:12px;border-bottom:3px solid var(--ink)}
+.role h3{font-size:22px}.role p{color:var(--soft);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:36px 24px}
+.s{scroll-margin-top:76px}.s:target .w{outline:4px solid #ff8a3d}
+.s h4{margin:12px 0 4px;font-size:16px;line-height:1.3}.s h4 b{color:var(--acc);margin-right:4px}
+.s p{font-size:14.5px;line-height:1.45}.s .st{color:var(--soft);margin-top:5px}
+.s .go{margin-top:5px}.go a{display:inline-block;padding:4px 8px 4px 0;font-weight:600}
+.demo{font-size:13px;font-weight:600;background:#ffb454;color:#2b1a00;border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.w{height:372px;border:2px solid var(--ink);border-radius:24px;background:var(--screen);padding:16px 12px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden;font-size:13px;line-height:1.25}
+.w>*{flex:none}.wide{grid-column:span 2}.wide .w{border-radius:8px;height:300px}
+.wh{font-weight:600;font-size:15px}.wt i{display:block;height:6px;border-radius:3px;background:var(--wire);margin:5px 0}.wt i:last-child{width:62%}
+.wi{border:1.5px solid var(--soft);border-radius:8px;padding:8px;color:var(--soft)}
+.wb,.wg{border-radius:8px;padding:9px 6px;text-align:center;font-weight:600;background:var(--link);color:var(--screen)}
+.wg{background:none;color:var(--link);border:1.5px solid var(--link)}
+.wp{height:84px;border-radius:8px;background:linear-gradient(to top right,transparent 49.4%,var(--soft) 49.5%,var(--soft) 50.5%,transparent 50.6%),var(--wire)}
+.wp.big{height:128px}.w3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.w3 i{height:52px;border-radius:6px;background:var(--wire)}
+.wc{display:flex;flex-wrap:wrap;gap:5px}.wc span{border:1.5px solid var(--soft);border-radius:99px;padding:3px 8px}
+.wl div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);padding:7px 0}.wl div::after{content:"›";color:var(--soft)}
+.wk{display:flex;gap:8px;align-items:center}.wk i{width:52px;height:46px;border-radius:6px;background:var(--wire);flex:none}
+.wm{height:150px;border-radius:8px;background:radial-gradient(circle at 30% 40%,var(--acc) 0 6px,transparent 7px),radial-gradient(circle at 68% 30%,var(--acc) 0 6px,transparent 7px),radial-gradient(circle at 55% 74%,var(--acc) 0 6px,transparent 7px),var(--wire)}
+.ws{font-size:25px;letter-spacing:3px;color:var(--acc);line-height:1}
+.wd{display:flex;gap:5px}.wd i{flex:1;height:36px;border:1.5px solid var(--soft);border-radius:6px;font:600 16px/34px "Golos Text",sans-serif;text-align:center}
+.wa{height:168px;border-radius:8px;background:#12292b;color:#fff;display:grid;place-items:center;text-align:center;padding:12px}.wa span{border:2px dashed #ffb454;border-radius:6px;padding:26px 12px}
+.wz{font:600 40px/1 Unbounded,sans-serif;color:var(--link)}
+.wn{background:var(--tint);border-radius:8px;padding:8px}.wn.bad{background:light-dark(#fde3da,#4a2015)}
+.wq{width:112px;height:112px;margin:0 auto;border-radius:6px;border:10px solid var(--ink);background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/22px 22px}
+.wr{margin-top:auto!important;display:flex;justify-content:space-between;gap:4px;border-top:1.5px solid var(--line);padding-top:8px}.wr span:first-child{font-weight:600;color:var(--link)}
+.wx{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wx div{background:var(--tint);border-radius:6px;padding:8px}
+.push{margin-top:auto!important}
+table{width:100%;border-collapse:collapse;margin-top:26px}th,td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}td:first-child{font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px 48px;margin-top:28px}
+.two ul{margin:10px 0 0;padding-left:20px}.two li{margin:7px 0}
+.bd{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.bd span{border-radius:6px;padding:6px 12px;font-weight:600;font-size:15px}
+.phase{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:8px 36px;padding:24px 0;border-top:1px solid var(--line)}.phase:first-of-type{margin-top:26px;border-top:3px solid var(--ink)}
+.phase ul{margin:0;padding-left:20px}.phase li{margin:5px 0}
+.ask{background:var(--deep);color:#fff}.ask h2+p{color:#d3e9e6}.ask ol{margin:26px 0 0;padding-left:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 56px}.ask li::marker{color:#ffb454;font-weight:600}.ask li p{margin-top:5px;color:#d3e9e6}
+button{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:10px 18px;border:0;border-radius:8px;background:#ffb454;color:#2b1a00;cursor:pointer}
+.copy{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+@media(max-width:820px){.lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}.grid .s{width:min(100%,290px);margin-inline:auto}.wide,.grid .wide{grid-column:auto;width:100%}.wide .w{height:auto;min-height:260px}.wx{grid-template-columns:1fr 1fr}.phase{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--soft)}}
+</style></head><body>
+<header class="hero band">
+<h1>Joylar ilovasi: app map</h1>
+<p>Dacha va mehmonxonalar katalogi. Owner joyini qo‘shadi va har 3 kunda yangi rasm bilan holatini isbotlaydi, AI rasmni baholaydi, mehmon 1–5 yulduz qo‘yadi, shubhali joyni xodim borib tekshiradi.</p>
+<ul class="entry" id="entry" style="--c:#fff"></ul>
+<div class="lines" id="lines"></div>
+</header>
+<nav class="scroll" aria-label="Bo‘limlar"><a href="#hayot">Joy hayoti</a><a href="#kirish">Ro‘yxatdan o‘tish</a><a href="#oynalar">Oynalar</a><a href="#qoidalar">Qoidalar</a><a href="#dizayn">Dizaynerga</a><a href="#goyalar">G‘oyalar</a><a href="#yol">Yo‘l xaritasi</a><a href="#qaror">Qarorlar</a></nav>
+
+<section class="band" id="hayot">
+<h2>Har bir joy oltita holatdan birida turadi</h2>
+<p>Butun ilova shu sxema atrofida quriladi: holat o‘zgarsa, owner, mehmon va xodim ko‘radigan oyna ham o‘zgaradi.</p>
+<figure><div class="scroll"><svg viewBox="0 0 1000 385" role="img" aria-label="Joy holatlari sxemasi: qoralama, moderatsiya, faol, ogohlantirish, yashirilgan, tekshiruvda va olib tashlangan" font-family="Golos Text,sans-serif" font-size="13" fill="currentColor">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"><path d="M150 178H230"/><path d="M230 198H150"/><path d="M370 187H440"/><path d="M460 150V112H505V150"/><path d="M540 150V46H800"/><path d="M800 74H570V150"/><path d="M590 174H800"/><path d="M800 200H590"/><path d="M885 88V157"/><path d="M485 222V310"/><path d="M545 310V222"/><path d="M590 338H800"/><path d="M885 215V310"/></g>
+<g fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="158" width="140" height="58" rx="8"/><rect x="230" y="158" width="140" height="58" rx="8"/><rect x="800" y="30" width="170" height="58" rx="8"/><rect x="800" y="158" width="170" height="58" rx="8"/><rect x="440" y="310" width="150" height="58" rx="8"/></g>
+<rect x="440" y="150" width="150" height="72" rx="8" fill="#0a7a70"/><rect x="800" y="310" width="170" height="58" rx="8" fill="#b93a1a"/>
+<g font-weight="600" font-size="16" text-anchor="middle"><text x="80" y="193">Qoralama</text><text x="300" y="193">Moderatsiya</text><text x="515" y="192" fill="#fff" font-size="19">Faol</text><text x="885" y="65">Ogohlantirish</text><text x="885" y="193">Yashirilgan</text><text x="515" y="345">Tekshiruvda</text><text x="885" y="345" fill="#fff">Olib tashlangan</text></g>
+<g text-anchor="middle"><text x="190" y="170">yubordi</text><text x="190" y="215">qaytarildi</text><text x="405" y="178">qabul</text><text x="675" y="38">AI 40–69 ball</text><text x="685" y="92">48 soatda tuzatdi</text><text x="695" y="166">AI 40 dan past yoki rasm yo‘q</text><text x="695" y="218">yangi rasm 70+ ball</text><text x="695" y="330">xodim: yaroqsiz</text></g>
+<g text-anchor="end"><text x="530" y="103">har 3 kunda AI 70+</text><text x="477" y="270">7 kunda 1★ va 5★</text></g><text x="553" y="270">xodim: joyida</text><text x="893" y="127">tuzatmadi</text><text x="893" y="268">14 kun jim</text></svg></div>
+<figcaption>Mehmon “Faol”, “Ogohlantirish” va “Tekshiruvda” holatidagi joylarni ko‘radi, oxirgisi maxsus belgi bilan turadi. Qoralama faqat ownerga ko‘rinadi, u joy holati hisoblanmaydi. Ball chegaralari va muddatlar boshlang‘ich taklif.</figcaption></figure>
+</section>
+
+<section class="band tint" id="kirish">
+<h2>Parol yo‘q: email va 6 xonali kod bilan kiriladi</h2>
+<p>Ro‘yxatdan o‘tish va kirish bitta oqim. Email bazada bo‘lmasa, yangi hisob ochiladi va rol so‘raladi.</p>
+<div class="steps">
+<div><h3>Email yozadi</h3><p>Bitta maydon, bitta tugma. Xato: format noto‘g‘ri, internet yo‘q.</p></div>
+<div><h3>Kod keladi</h3><p>Bizning emaildan 6 raqam. Kod 5 daqiqa yashaydi, qayta yuborish 60 soniyadan keyin ochiladi.</p></div>
+<div><h3>Kodni kiritadi</h3><p>Oxirgi raqamdan keyin o‘zi tekshiradi. 5 ta xatodan so‘ng 15 daqiqa blok. “Spam papkasini ko‘ring” matni bo‘lsin.</p></div>
+<div><h3>Rol tanlaydi</h3><p>“Joy qidiryapman” yoki “Joyim bor”. Faqat birinchi marta. Keyin profilda almashtirsa bo‘ladi, ikkinchi email kerak emas.</p></div>
+<div><h3>Ishni boshlaydi</h3><p>Mehmon asosiy oynaga tushadi. Owner telefon raqami va joyga egalik hujjatini qo‘shadi, so‘ng birinchi joyini kiritadi.</p></div>
+</div>
+<p style="margin-top:26px">Xodim va admin o‘zi ro‘yxatdan o‘tmaydi: ularni admin panelda qo‘shadi, keyin ular ham email kod bilan kiradi. Mehmon katalogni kirmasdan ko‘ra oladi, email faqat baho qo‘yish va saqlashda so‘raladi.</p>
+</section>
+
+<section class="band" id="oynalar">
+<h2>Barcha oynalar</h2>
+<p><span id="cnt"></span> Eskizlar joylashuv va tarkibni ko‘rsatadi, uslubni emas. Undagi nom va raqamlar namuna.</p>
+<div class="copy"><button id="copy" type="button">Oynalar ro‘yxatini nusxalash</button><span id="msg" role="status"></span></div>
+<div id="screens"></div>
+</section>
+
+<section class="band tint" id="qoidalar">
+<h2>AI va xodimlar shu qoidalar bo‘yicha ishlaydi</h2>
+<table class="stack"><thead><tr><th>Qoida</th><th>Qachon ishlaydi</th><th>Nima bo‘ladi</th></tr></thead><tbody>
+<tr><td>3 kunlik rasm</td><td>Oxirgi rasmdan 72 soat o‘tganda</td><td>24 soat oldin va muddat kuni eslatma boradi. Yana 24 soat rasm bo‘lmasa, joy yashiriladi.</td></tr>
+<tr><td>Rasm haqiqiyligi</td><td>Har bir yuklashda</td><td>Faqat ilova kamerasi, galereya yopiq. Vaqt va joylashuv yoziladi. Owner birinchi rasmdagi burchakdan oladi.</td></tr>
+<tr><td>AI solishtiruvi</td><td>Yangi rasm kelganda</td><td>Asosiy rasm bilan tozalik, shikast, jihoz va moslik solishtiriladi, 0–100 ball va sababi chiqadi.</td></tr>
+<tr><td>70 va undan yuqori</td><td>Holat yaxshi</td><td>Joy faol, sahifasida “Holati tasdiqlangan” va sana turadi.</td></tr>
+<tr><td>40–69</td><td>Holat o‘rtacha</td><td>Owner nimani tuzatishni ko‘radi va 48 soat oladi.</td></tr>
+<tr><td>40 dan past</td><td>Holat yomon</td><td>Joy darrov platformadan olinadi. Owner tuzatib qayta rasm yuboradi yoki xodimdan ko‘rib chiqishni so‘raydi.</td></tr>
+<tr><td>Keskin tafovut</td><td>7 kun ichida ham 1, ham 5 yulduz tushsa</td><td>Joy “Tekshiruvda” bo‘ladi, yaqin xodimga topshiriq tushadi. Xodim borib hisobot yozadi.</td></tr>
+<tr><td>Baho qo‘yish huquqi</td><td>Mehmon joydagi QR kodni skanerlaganda</td><td>Bir tashrifga bitta baho, 14 kun ichida. Owner javob yozadi, lekin bahoni o‘chira olmaydi.</td></tr>
+</tbody></table>
+</section>
+
+<section class="band" id="dizayn">
+<h2>Dizayner nimalarni topshiradi</h2>
+<div class="two">
+<div><h3>Format</h3><ul><li>Mobil oynalar: 390 × 844, eng kichigi 360 px kenglikda tekshirilgan</li><li>Admin panel: 1440 × 900, web</li><li>Yorug‘ va qorong‘i rejim</li><li>Matnlar o‘zbek va rus tilida: ruscha matn uzunroq, tugmalarda zaxira qoldiring</li><li>Bosiladigan prototip: kirish, baho qo‘yish va 3 kunlik rasm oqimlari</li></ul></div>
+<div><h3>Komponentlar</h3><ul><li>Joy kartasi: rasm, nom, narx, yulduz, holat belgisi, oxirgi rasm sanasi</li><li>Yulduz tanlagich, sharh, owner javobi</li><li>Kod maydoni, muddat taymeri, AI ball ko‘rsatkichi</li><li>“Avval va hozir” rasm solishtirgichi</li><li>Kamera ustidagi yo‘naltiruvchi kontur</li></ul></div>
+<div><h3>Har bir oynaning holatlari</h3><ul><li>Yuklanmoqda, bo‘sh, xato, internet yo‘q</li><li>Bo‘sh oynada keyingi qadam tugmasi bo‘lsin</li><li>Rang yagona belgi bo‘lmasin: holat matn bilan ham yozilsin</li></ul></div>
+<div><h3>Pastki menyu</h3><ul><li>Mehmon: Asosiy, Xarita, Saqlangan, Profil</li><li>Owner: Joylarim, Rasm, Sharhlar, Profil</li><li>Xodim: Topshiriqlar, Tarix, Profil</li></ul></div>
+</div>
+<h3 style="margin-top:34px">Joy holati belgilari</h3>
+<div class="bd"><span style="background:#0a7a70;color:#fff">Faol</span><span style="background:#2d5f9e;color:#fff">Moderatsiya</span><span style="background:#ffb454;color:#2b1a00">Ogohlantirish</span><span style="background:#6b3fa0;color:#fff">Tekshiruvda</span><span style="background:#5a6b6d;color:#fff">Yashirilgan</span><span style="background:#b93a1a;color:#fff">Olib tashlangan</span></div>
+</section>
+
+<section class="band tint" id="goyalar">
+<h2>Qo‘shimcha g‘oyalar, foydasi bo‘yicha</h2>
+<div class="two">
+<div><h3>Birinchi navbatda</h3><ul><li><b>QR tashrif.</b> Joyda turgan QR kod bormagan odamning soxta bahosini to‘sadi.</li><li><b>Holat tarixi.</b> Mehmon har 3 kunlik rasmlarni sana bo‘yicha ko‘radi. Oddiy kataloglardan asosiy farq shu.</li><li><b>Rasmli sharh.</b> Mehmon rasmi ham AI solishtiruviga tushadi.</li><li><b>Shikoyat tugmasi.</b> “Joy rasmdagidek emas” bosilsa, xodim ko‘radi.</li></ul></div>
+<div><h3>Keyingi bosqichda</h3><ul><li><b>Bron va kalendar.</b> Bo‘sh kunlar, so‘rov, owner tasdig‘i.</li><li><b>Ilova ichida chat.</b> Telefon raqamini ochmasdan yozishish.</li><li><b>Ishonchli owner belgisi.</b> 30 kun uzilishsiz yaxshi holat uchun.</li><li><b>Saralash.</b> “Eng yangi tekshirilgan” tartibi.</li></ul></div>
+<div><h3>Daromad uchun</h3><ul><li>Joyni yuqoriga chiqarish, “Reklama” belgisi bilan</li><li>Bron to‘lovidan komissiya</li><li>Bir nechta joyi bor ownerga obuna</li><li>To‘lov AI bali yoki yulduzga ta’sir qilmasin, aks holda ishonch yo‘qoladi</li></ul></div>
+</div>
+</section>
+
+<section class="band" id="yol">
+<h2>Yo‘l xaritasi: avval bitta to‘liq aylana</h2>
+<p>Birinchi versiya bitta joyning butun yo‘lini ko‘rsatsa yetarli: qo‘shildi, rasm baholandi, mehmon baho qo‘ydi, xodim tekshirdi.</p>
+<div class="phase"><h3>Tayyorgarlik</h3><ul><li>Pastdagi qarorlarni tasdiqlash, ilova nomi va logotip</li><li>Dizayner: uslub, komponentlar, “Demo” belgili oynalar</li></ul></div>
+<div class="phase"><h3>Demo versiya</h3><ul><li>Email kod bilan kirish va rol tanlash</li><li>Joy qo‘shish, asosiy oyna, joy sahifasi</li><li>Kamera orqali rasm va AI bali</li><li>QR, yulduzli baho, 1★ va 5★ qoidasi, xodim topshirig‘i</li></ul></div>
+<div class="phase"><h3>Yopiq sinov</h3><ul><li>Bitta shahar, 20–30 ta joy, o‘zimizning xodimlar</li><li>AI ballarini xodim bahosi bilan solishtirib, chegaralarni sozlash</li><li>Xarita, filtr, bildirishnoma, apellyatsiya, admin panel</li></ul></div>
+<div class="phase"><h3>Ommaviy chiqish</h3><ul><li>App Store va Google Play, o‘zbek va rus tillari</li><li>Foydalanish shartlari, maxfiylik siyosati, shikoyat tartibi</li></ul></div>
+<div class="phase"><h3>O‘sish</h3><ul><li>Bron, to‘lov, chat, ishonchli owner belgisi, yangi shaharlar</li></ul></div>
+</section>
+
+<section class="band ask" id="qaror">
+<h2>Dizayndan oldin 5 ta qaror kerak</h2>
+<p>Map quyidagi tavsiyalar bo‘yicha chizilgan. Boshqacha qaror qilsangiz, ko‘rsatilgan oynalar o‘zgaradi.</p>
+<ol>
+<li><b>Birinchi versiyada bron bo‘ladimi?</b><p>Tavsiya: yo‘q, mehmon ownerga qo‘ng‘iroq qiladi. O‘zgarsa: U4, O1.</p></li>
+<li><b>Mehmon borganini qanday isbotlaydi?</b><p>Tavsiya: joydagi QR kod. O‘zgarsa: U6, U7, O11.</p></li>
+<li><b>AI joyni o‘zi olib tashlaydimi?</b><p>Tavsiya: AI darrov yashiradi, butunlay o‘chirishni xodim tasdiqlaydi. AI xato qilsa, owner joyini yo‘qotmaydi. O‘zgarsa: O8, O9, W3.</p></li>
+<li><b>Bitta 1★ va bitta 5★ tekshiruvga yetadimi?</b><p>Tavsiya: boshida ha. Joylar ko‘paysa, xodimlar ulgurishi uchun kamida 2 tadan qilinadi. O‘zgarsa: X1, W3.</p></li>
+<li><b>Bir odam ham mehmon, ham owner bo‘la oladimi?</b><p>Tavsiya: ha, profilda almashtiradi, lekin o‘z joyiga baho qo‘ya olmaydi. O‘zgarsa: A4, U11.</p></li>
+</ol>
+</section>
+
+<script>{
+const R=[
+{k:'A',n:'Kirish',c:'#fff',d:'Hamma uchun umumiy. Maqsad: bir daqiqadan kam vaqtda ichkariga kirish.',s:[
+['A1','Tanishuv',0,'im:big|h:Holati tasdiqlangan joylar|t:3|b:Boshlash|g:Kirmasdan ko‘rish','Til tanlash va ilova nima qilishini aytadigan 3 ta slayd.','oxirgi slayd, o‘tkazib yuborish','A2 U1'],
+['A2','Email',1,'h:Emailingizni kiriting|t:2|in:ism@email.com|p|b:Kodni olish','Email maydoni, shartlarga havola.','bo‘sh, noto‘g‘ri format, yuborilmoqda','A3'],
+['A3','Kodni kiritish',1,'h:Emailga kod yubordik|t:1|cd:4 8 2 0 _ _|n:Qayta yuborish: 0:42|p|g:Emailni o‘zgartirish','6 katak, taymer, qayta yuborish.','xato kod, muddati o‘tgan, 15 daqiqalik blok','A4 U1 O1'],
+['A4','Rol tanlash',1,'h:Nima qilmoqchisiz?|k:Joy qidiryapman|k:Joyim bor|p|b:Davom etish','Ikki katta karta. Faqat yangi hisobda chiqadi.','tanlanmagan, tanlangan','A5'],
+['A5','Ism va rasm',0,'h:O‘zingiz haqingizda|im|in:Ism|in:Telefon (owner uchun)|p|b:Tayyor','Ism majburiy, rasm ixtiyoriy. Ownerdan telefon so‘raladi.','mehmon varianti, owner varianti','U1 O2']]},
+{k:'U',n:'Mehmon',c:'#ffb454',d:'Joyni topadi, boradi, baho qo‘yadi.',s:[
+['U1','Asosiy oyna',1,'in:Qayerga boramiz?|c:Dacha,Mehmonxona,Basseyn|im|k:Tog‘ dacha  ★ 4,7|k:Bog‘ uyi  ★ 4,4|r:Asosiy,Xarita,Saqlangan,Profil','Ownerlar qo‘shgan joylar lentasi. Kartada oxirgi rasm sanasi ko‘rinadi.','yuklanmoqda, joy yo‘q, tizimga kirmagan','U2 U3 U4'],
+['U2','Qidiruv va filtr',0,'h:Filtr|in:Shahar yoki tuman|c:Narx,Sig‘im,4★ dan|c:Basseyn,Mangal,Wi-Fi|p|b:26 ta joyni ko‘rish','Joy turi, narx, odam soni, qulaylik, yulduz.','natija yo‘q, filtrni tozalash','U1 U4'],
+['U3','Xarita',0,'in:Shu hududda qidirish|m|k:Tog‘ dacha  ★ 4,7|r:Xarita,Asosiy,Saqlangan,Profil','Joylar nuqtada, bosilganda pastda karta.','joylashuvga ruxsat yo‘q','U4'],
+['U4','Joy sahifasi',1,'im:big|h:Tog‘ dacha|n:Holati tasdiqlangan, 2 kun oldin|st:★★★★★|t:2|p|b:Ownerga qo‘ng‘iroq','Rasm, narx, qulaylik, manzil, sharhlar, holat belgisi.','ogohlantirishda, tekshiruvda, yashirilgan','U5 U6 U8 U12'],
+['U5','Holat tarixi',0,'h:Har 3 kunlik rasmlar|n:12-may, 88 ball|i3|n:9-may, 84 ball|i3','Sana va AI bali bilan rasmlar lentasi.','yangi joy, bitta rasm','U4'],
+['U6','QR bilan tashrif',1,'h:Joydagi kodni skanerlang|cam:QR kodni ramkaga oling|t:2|p|g:Yordam','Baho qo‘yish huquqini ochadi.','kod noto‘g‘ri, kamera yopiq, muvaffaqiyatli','U7'],
+['U7','Baho qoldirish',1,'h:Joy qanday edi?|st:★★★★☆|c:Toza,Rasmdagidek,Shovqinli|in:Sharh yozing|i3|p|b:Yuborish','1–5 yulduz, teglar, matn, rasm.','yulduz tanlanmagan, yuborildi, allaqachon baholangan','U8'],
+['U8','Barcha sharhlar',0,'h:4,7 (38 ta sharh)|c:Hammasi,5★,1★,Rasmli|st:★★★★★|t:2|n:Owner javobi|st:★★☆☆☆|t:2','Yulduz bo‘yicha taqsimot va filtr.','sharh yo‘q','U4'],
+['U9','Saqlanganlar',0,'h:Saqlangan|k:Tog‘ dacha|k:Bog‘ uyi|k:Ko‘l bo‘yi|r:Saqlangan,Asosiy,Xarita,Profil','Yurakcha bosilgan joylar.','bo‘sh, joy yashirilgan','U4'],
+['U10','Bildirishnomalar',0,'h:Bildirishnomalar|l:Tashrifingizni baholang,Owner javob yozdi,Saqlangan joy qaytdi','Baho eslatmasi, javob, saqlangan joy yangiligi.','bo‘sh, o‘qilmagan','U7 U8'],
+['U11','Profil',0,'h:Profil|l:Mening baholarim,Til,Bildirishnoma,Yordam|g:Owner rejimiga o‘tish|r:Profil,Asosiy,Xarita,Saqlangan','Sozlama, rol almashtirish, chiqish, hisobni o‘chirish.','mehmon, owner','O1'],
+['U12','Shikoyat',0,'h:Nima noto‘g‘ri?|l:Rasmdagidek emas,Joy mavjud emas,Firibgarlik,Boshqa|i3|p|b:Yuborish','Sabab, izoh va rasm. Adminga tushadi.','yuborildi','U4']]},
+{k:'O',n:'Owner',c:'#ff9c88',d:'Joyini qo‘shadi va har 3 kunda holatini isbotlaydi.',s:[
+['O1','Joylarim',1,'h:Joylarim|n:Rasm muddati: 5 soat qoldi|k:Tog‘ dacha, faol|k:Bog‘ uyi, moderatsiya|b:Joy qo‘shish|r:Joylarim,Rasm,Sharhlar,Profil','Har joyning holati, yulduzi va rasm taymeri.','joy yo‘q, muddat o‘tgan','O2 O7 O10'],
+['O2','Joy: ma’lumot',1,'h:Joy qo‘shish|c:Dacha,Mehmonxona,Boshqa|in:Nomi|in:Narxi, 1 kun|in:Necha kishi|p|b:Keyingi','Tur, nom, narx, sig‘im, tavsif. Qoralama o‘zi saqlanadi.','to‘ldirilmagan maydon','O3'],
+['O3','Joy: manzil',0,'h:Joyni belgilang|m|in:Manzil va mo‘ljal|p|b:Keyingi','Xaritada nuqta. Keyingi rasmlar shu nuqta bilan solishtiriladi.','joylashuv topilmadi','O4'],
+['O4','Joy: asosiy rasmlar',1,'h:Asosiy rasmlar|i3|i3|n:Kirish, xona, oshxona, hojatxona, hovli|p|b:Keyingi','Majburiy burchaklar. AI keyin shu rasmlar bilan solishtiradi.','rasm yetishmaydi, xira rasm','O5'],
+['O5','Joy: qulayliklar',0,'h:Nimalar bor?|c:Basseyn,Mangal,Wi-Fi,Parking,Sauna|in:Uy qoidalari|g:Egalik hujjati|p|b:Yuborish','Qulaylik, qoida, hujjat.','hujjat qabul qilinmadi','O6'],
+['O6','Moderatsiya holati',1,'h:Ko‘rib chiqilmoqda|t:2|l:Yuborildi,Tekshirilmoqda,Faol|p|g:Joylarimga qaytish','Uch qadamli holat.','qabul qilindi, sababi bilan qaytarildi','O1 O11'],
+['O7','3 kunlik kamera',1,'h:Xona, 2 / 5|cam:Konturga moslang|t:1|p|b:Rasmga olish','Oldingi rasm konturi ustida yangi rasm. Galereya yo‘q.','qorong‘i, uzoqda, internet yo‘q','O8'],
+['O8','AI natijasi',1,'z:86|h:Holat yaxshi|i3|n:Keyingi rasm: 3 kundan keyin|p|b:Tayyor','Ball, avval va hozir, aniq sabablar.','tahlil ketmoqda, 70+, 40–69, 40 dan past','O1 O9'],
+['O9','Joy yashirildi',0,'x:Joy yashirildi|z:34|l:Devor shikastlangan,Hovli tozalanmagan|p|b:Qayta rasm olish|g:Ko‘rib chiqishni so‘rash','Sabab va ikki yo‘l: tuzatish yoki apellyatsiya.','muddat o‘tgan, so‘rov yuborilgan','O7'],
+['O10','Sharhlar va javob',0,'h:Sharhlar|st:★★★★★|t:2|g:Javob yozish|x:1★ va 5★ tushdi: joy tekshiruvda|r:Sharhlar,Joylarim,Rasm,Profil','Baholar, javob, tekshiruv xabari.','sharh yo‘q','O1'],
+['O11','Joyning QR kodi',0,'h:QR kodni joyga qo‘ying|q|t:2|p|b:Yuklab olish|g:Emailga yuborish','Chop etish uchun varaq ham chiziladi (A5).','eski kod bekor qilindi','O1']]},
+{k:'X',n:'Xodim',c:'#8fe3d4',d:'Shubhali joyga borib tekshiradi. Shu ilovaning o‘zida, alohida rejim.',s:[
+['X1','Topshiriqlar',1,'h:Bugun 3 ta joy|k:Tog‘ dacha, 1★ va 5★|k:Bog‘ uyi, apellyatsiya|k:Ko‘l bo‘yi, shikoyat|r:Topshiriqlar,Tarix,Profil','Sabab, masofa, muddat.','topshiriq yo‘q, kechikkan','X2'],
+['X2','Topshiriq tafsiloti',0,'h:Tog‘ dacha|x:7 kunda 1★ va 5★|l:Ziddiyatli sharhlar,AI tarixi,Asosiy rasmlar|p|b:Yo‘l ko‘rsatish|g:Yetib keldim','Borishdan oldin kerakli hamma dalil.','qabul qilinmagan, yo‘lda','X3'],
+['X3','Joyda tekshiruv',1,'h:Tekshiruv varaqasi|l:Tozalik,Rasmga moslik,Xavfsizlik,Qulayliklar|i3|in:Izoh|p|b:Xulosaga o‘tish','Har band: joyida yoki muammo, rasm bilan.','oflayn saqlash, rasm yetishmaydi','X4'],
+['X4','Xulosa',1,'h:Qaroringiz|k:Joyida, faol qolsin|k:Tuzatish uchun muddat|k:Yaroqsiz, olib tashlansin|p|b:Hisobotni yuborish','Uchta qaror. Owner sababini ko‘radi.','tasdiqlash, yuborildi','X1']]},
+{k:'W',n:'Admin panel',c:'#cfe0ff',d:'Web, katta ekran. Moderatsiya, nizolar, odamlar.',w:1,s:[
+['W1','Umumiy holat',0,'h:Bugun|g4:Faol 214,Moderatsiya 9,Tekshiruvda 4,Yashirilgan 11|l:Rasm muddati o‘tgan joylar,Yangi shikoyatlar,Xodimlar bandligi','Navbatlar soni va kechikayotgan ishlar.','ma’lumot yo‘q','W2 W3'],
+['W2','Yangi joylar navbati',0,'h:Moderatsiya|g4:Rasmlar,Manzil,Hujjat,AI izohi|l:Tog‘ dacha,Bog‘ uyi,Ko‘l bo‘yi|b:Qabul qilish|g:Sababi bilan qaytarish','Ro‘yxat va joy ma’lumotlari yonma-yon.','navbat bo‘sh','W1'],
+['W3','Nizoli joylar',1,'h:Tekshiruv kerak|g4:1★ sharh,5★ sharh,AI ball,Apellyatsiya|l:Tog‘ dacha: xodim tayinlanmagan,Bog‘ uyi: xodim yo‘lda|b:Xodim tayinlash','Sabab, dalil, xodim va yakuniy qaror.','tayinlanmagan, jarayonda, yopilgan','X1 W1'],
+['W4','Odamlar va qaror jurnali',0,'h:Foydalanuvchilar|in:Email bo‘yicha qidirish|g4:Mehmon,Owner,Xodim,Admin|l:AI qarorlari jurnali,Bloklangan hisoblar|b:Xodim qo‘shish','Rol berish, bloklash, AI va xodim qarorlari tarixi.','bloklangan hisob','W1']]}];
+const $=i=>document.getElementById(i),sp=v=>v.split(',').map(x=>x.trim());
+const P={h:v=>`<div class="wh">${v}</div>`,t:v=>`<div class="wt">${'<i></i>'.repeat(v)}</div>`,in:v=>`<div class="wi">${v}</div>`,b:v=>`<div class="wb">${v}</div>`,g:v=>`<div class="wg">${v}</div>`,im:v=>`<div class="wp ${v||''}"></div>`,i3:()=>'<div class="w3"><i></i><i></i><i></i></div>',c:v=>`<div class="wc">${sp(v).map(x=>`<span>${x}</span>`).join('')}</div>`,l:v=>`<div class="wl">${sp(v).map(x=>`<div>${x}</div>`).join('')}</div>`,k:v=>`<div class="wk"><i></i><span>${v}</span></div>`,m:()=>'<div class="wm"></div>',st:v=>`<div class="ws">${v}</div>`,cd:v=>`<div class="wd">${v.split(' ').map(x=>`<i>${x=='_'?'':x}</i>`).join('')}</div>`,cam:v=>`<div class="wa"><span>${v}</span></div>`,z:v=>`<div class="wz">${v}</div>`,n:v=>`<div class="wn">${v}</div>`,x:v=>`<div class="wn bad">${v}</div>`,q:()=>'<div class="wq"></div>',r:v=>`<div class="wr">${sp(v).map(x=>`<span>${x}</span>`).join('')}</div>`,g4:v=>`<div class="wx">${sp(v).map(x=>`<div>${x}</div>`).join('')}</div>`,p:()=>'<div class="push"></div>'};
+const wire=w=>w.split('|').map(x=>{const i=x.indexOf(':');return i<0?P[x](''):P[x.slice(0,i)](x.slice(i+1))}).join('');
+const st=s=>`<li><a href="#${s[0]}">${s[1]}</a></li>`;
+$('entry').innerHTML=R[0].s.map(st).join('');
+$('lines').innerHTML=R.slice(1).map(r=>`<div style="--c:${r.c}"><h3>${r.n}</h3><ul>${r.s.map(st).join('')}</ul></div>`).join('');
+$('screens').innerHTML=R.map(r=>`<div class="role"><h3>${r.n}</h3><p>${r.d}</p></div><div class="grid">${r.s.map(s=>`<article class="s${r.w?' wide':''}" id="${s[0]}"><div class="w" aria-hidden="true">${wire(s[3])}</div><h4><b>${s[0]}</b>${s[1]}${s[2]?'<span class="demo">Demo</span>':''}</h4><p>${s[4]}</p><p class="st">Holatlar: ${s[5]}</p><p class="go">O‘tadi: ${s[6].split(' ').map(g=>`<a href="#${g}">${g}</a>`).join('')}</p></article>`).join('')}</div>`).join('');
+const all=R.flatMap(r=>r.s);
+$('cnt').textContent=`Jami ${all.length} ta oyna, shundan ${all.filter(s=>s[2]).length} tasi “Demo” belgili: birinchi bo‘lib shular chiziladi.`;
+$('copy').onclick=async()=>{const t=R.map(r=>r.n+'\n'+r.s.map(s=>`${s[0]} ${s[1]}${s[2]?' [Demo]':''}: ${s[4]} Holatlar: ${s[5]}. O‘tadi: ${s[6].split(' ').join(', ')}`).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(t);$('msg').textContent='Nusxalandi'}catch{$('msg').textContent='Nusxalab bo‘lmadi, brauzer ruxsat bermadi'}};
+for(const c of document.querySelectorAll('.stack td'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent;
+const ids=new Set(all.map(s=>s[0]));all.forEach(s=>s[6].split(' ').forEach(g=>ids.has(g)||console.error('yo‘q oyna',s[0],g)));
+}</script>
+</body></html>

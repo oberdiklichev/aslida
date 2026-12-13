@@ -1,0 +1,7 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /aslida/
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteRule ^photos/[0-9a-f]{32}\.jpg$ - [L]
+RewriteRule ^index\.php$ - [L]
+RewriteRule ^ index.php [L]

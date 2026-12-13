@@ -1,0 +1,6 @@
+.idea/
+*.zip
+*.key
+*.sqlite
+.env
+__pycache__/
